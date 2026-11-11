@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Synapedia — data is NOT source
+#
+# This repository holds the scripts that build the dictionary, not the
+# dictionary. Everything below is either regenerable from a URL documented in
+# the repo, or a local artefact. Total excluded: ~69 GB.
+#
+# If you are tempted to commit one of these to "make it easier to clone",
+# don't. GitHub rejects files over 100 MB, and none of this is source.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Build output and the dictionary itself ───────────────────────────────────
+synapedia.db
+synapedia.db-shm
+synapedia.db-wal
+synapedia.db.sha256
+wordnet/wordnet.db
+wiktionary/wiktionary_raw.db
+
+# ── Downloaded corpora (all regenerable; see the *_howto.txt files) ──────────
+wikipedia/abstracts.json
+wikipedia/wikipedia_abstracts.ttl
+wiktionary/raw-wiktextract-data.jsonl
+wordnet/english-wordnet-2025.xml
+
+# ── Local-only folders ───────────────────────────────────────────────────────
+backup/
+_superseded_*/
+onnx/
+.toolchain/
+
+# ── By file type: never source, always large or generated ────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+*.ttl
+*.onnx
+*.xml
+*.gz
+*.bz2
+*.zip
+*.parquet
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ── Secrets — never commit, never "just for testing" ─────────────────────────
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+
+# ── Editor / OS noise ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
