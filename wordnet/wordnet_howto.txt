@@ -1,0 +1,52 @@
+Downloading Open English WordNet 2025
+
+Open English WordNet (OEWN) is published annually by the Global WordNet
+Association. The 2025 edition was released 2025-12-31.
+
+  Release page: https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition
+  Project site: https://en-word.net/
+
+Step 1: Download the GWA XML
+
+About 11 MB gzipped, about 85 MB uncompressed. Either form works — the
+loader reads both.
+
+  curl -LO https://en-word.net/static/english-wordnet-2025.xml.gz
+
+Mirror, if en-word.net is unavailable:
+
+  https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz
+
+Step 2: Load into SQLite
+
+  python load_wordnet.py --xml english-wordnet-2025.xml.gz --db wordnet.db
+
+No gunzip needed: --xml accepts .xml or .xml.gz. --db defaults to wordnet.db.
+
+Output tables: wordnet_entry, wordnet_synset, wordnet_synset_member,
+wordnet_relation, wordnet_prime.
+
+Step 3: Load into synapedia
+
+  python load_synapedia_from_wordnet_db.py --wordnet-db wordnet.db --synapedia-db synapedia.db
+
+Add --reset to rebuild the WordNet portion from scratch instead of appending.
+
+Which edition?
+
+The plain 2025 edition carries common nouns, verbs, adjectives and adverbs.
+Proper nouns were moved out this year into a separate resource, Open English
+Namenet. If you need personal and place names, use the 2025+ edition:
+
+  https://en-word.net/static/english-wordnet-2025-plus.xml.gz
+
+Licence
+
+OEWN is released under CC BY 4.0. Redistribution of derived data must carry
+attribution — see ATTRIBUTION.md at the repository root.
+
+A note on committing the file
+
+The XML is not committed here. At roughly 85 MB it is close to GitHub's 100 MB
+per-file ceiling, and it is fully reproducible from the URL above. Download it
+whenever you need to rebuild.
