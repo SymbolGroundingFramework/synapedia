@@ -45,7 +45,7 @@ Steps 1–3 produce intermediates that step 5 consumes; each loader documents it
 ## What each step is for
 
 - **Loaders** put senses in with their part of speech, gloss, synonyms and source attribution.
-- **`create_microgloss.py`** generates the terse disambiguator that becomes part of the canonical address. It is the hardest part of the build and the one with a published rubric — see `SPECIFICATION_v2.md`.
+- **`create_microgloss.py`** generates the terse disambiguator that becomes part of the canonical address. It is the hardest part of the build; its write contract and uniqueness doctrine are documented at the top of the script.
 - **`build_fragment_index.py`** creates the five lookup tables that make keyword search fast: lemma fragments, stemmed fragments, aliases with trust tiers, gloss fragments, microgloss fragments.
 - **`rebuild_embeddings.py`** attaches vectors. Vectors route candidates; they never decide truth.
 
@@ -57,6 +57,6 @@ A built `synapedia.db` is a derivative of those sources: attribute them, and tre
 
 ## Status
 
-Phase: bootstrapping. The specification describes a microgloss generator at v3.2; `SPECIFICATION_v2.md` keeps its original filename and its internal version. The type-lattice and microgloss-harness scripts are not in this repository yet.
+Phase: bootstrapping. `create_microgloss.py` (v3.1.1) is the shipped generator; the type-lattice and microgloss-harness scripts are not in this repository yet.
 
 *Part of the [Symbol Grounding Framework](https://github.com/SymbolGroundingFramework/sgf).*
