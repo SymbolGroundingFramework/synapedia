@@ -2,6 +2,8 @@
 
 **A public dictionary: seven million senses, each with an address.**
 
+Part of the [Symbol Grounding Framework](https://github.com/SymbolGroundingFramework). Synapedia supplies the **addresses** that claims point at — which sense of *bank* a claim means — so that two systems can join on meaning rather than on a string.
+
 Synapedia is bootstrapped from three open lexical sources — Open English WordNet, English Wiktionary, and English Wikipedia article summaries — into a single SQLite dictionary where every entry is a *sense*, not a word, and carries a canonical address:
 
 ```
